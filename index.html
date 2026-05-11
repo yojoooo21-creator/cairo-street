@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cairo Street Wear</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(to bottom, #000, #1a1a1a);
+}
+
+.hero h1 {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #aaa;
+}
+
+/* PRODUCTS */
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 40px 20px;
+}
+
+.card {
+  background: #1c1c1c;
+  width: 220px;
+  padding: 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: #2a2a2a;
+}
+
+.price {
+  color: #00ff99;
+  font-weight: bold;
+}
+
+/* FORM */
+.form-section {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 12px;
+  width: 250px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 12px 25px;
+  background: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Cairo Street Wear ??</h1>
+  <p>Modern Street Fashion in Egypt</p>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+
+  <div class="card">
+    <h3>Oversized Hoodie</h3>
+    <p>Premium quality hoodie</p>
+    <p class="price">450 EGP</p>
+  </div>
+
+  <div class="card">
+    <h3>Graphic T-Shirt</h3>
+    <p>Streetwear design tee</p>
+    <p class="price">250 EGP</p>
+  </div>
+
+  <div class="card">
+    <h3>Urban Cap</h3>
+    <p>Minimal black cap</p>
+    <p class="price">180 EGP</p>
+  </div>
+
+</div>
+
+<!-- FORM -->
+<div class="form-section">
+  <h2>Order Now ??</h2>
+
+  <input id="name" placeholder="Your Name">
+  <input id="product" placeholder="Product Name">
+  <input id="phone" placeholder="WhatsApp Number">
+
+  <button onclick="handleSubmit()">Submit Order</button>
+</div>
+
+<footer>
+  © 2026 Cairo Street Wear
+</footer>
+
+<script>
+function handleSubmit() {
+  const name = document.getElementById("name").value;
+  const product = document.getElementById("product").value;
+  const phone = document.getElementById("phone").value;
+
+  fetch("YOUR_SHEETDB_API_URL", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      data: {
+        name: name,
+        product: product,
+        phone: phone
+      }
+    })
+  });
+
+  alert("Order sent successfully ??");
+}
+</script>
+
+</body>
+</html>
